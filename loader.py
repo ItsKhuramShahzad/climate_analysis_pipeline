@@ -1,60 +1,36 @@
-# -*- coding: utf-8 -*-
-"""
-loader.py  --  SKELETON
-=======================
-Handles downloading, caching, and parsing of NASA GISS climate data.
-
-Status: IN PROGRESS
-"""
-
 import os
 import numpy as np
 
 
+# this class will handle downloading and reading the NASA data
 class DataLoader:
-    """
-    Loads and preprocesses NASA GISS global temperature anomaly data.
 
-    Attributes
-    ----------
-    filepath  : str         -- path to local CSV cache
-    years     : np.ndarray  -- array of years
-    anomalies : np.ndarray  -- annual temperature anomalies (deg C)
-    """
+    def __init__(self, filepath="data/nasa_gistemp.csv"):
+        self.filepath = filepath
+        self.years = None
+        self.anomalies = None
 
-    NASA_URL = "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv"
+    def load(self):
+        # download if not already saved locally
+        if not os.path.exists(self.filepath):
+            self._download()
+        self.years, self.anomalies = self._parse(self.filepath)
+        return self
 
-    def __init__(self, filepath: str = "data/nasa_gistemp.csv"):
-        # TODO: initialise filepath, years, anomalies
+    def summary(self):
+        # return some basic stats about the dataset
         pass
 
-    def load(self) -> "DataLoader":
-        """
-        Download data if not cached, then parse it.
-        Returns self for method chaining.
-        """
-        # TODO: check if file exists, download if not, then parse
-        pass
-
-    def summary(self) -> dict:
-        """Return basic statistics: n_years, year_start, year_end, mean, max, min."""
-        # TODO: return dict of summary statistics
-        pass
-
-    def iter_chunks(self, chunk_size: int = 10):
-        """
-        Generator: yield (years_chunk, anomalies_chunk) in blocks of chunk_size.
-        Demonstrates generator usage from the course.
-        """
-        # TODO: yield successive chunks of the dataset
+    def iter_chunks(self, chunk_size=10):
+        # generator to loop over data in chunks
+        # useful for large datasets
         pass
 
     def _download(self):
-        """Download CSV from NASA GISS to local cache."""
-        # TODO: use urllib.request to fetch the file
+        # fetch CSV from NASA website
         pass
 
-    def _parse(self, filepath: str):
-        """Parse NASA GISS CSV and return (years, anomalies) as numpy arrays."""
-        # TODO: read file line by line, extract year and annual mean (column J-D)
+    def _parse(self, filepath):
+        # read the file and extract year + annual mean columns
+        # returns two numpy arrays
         pass

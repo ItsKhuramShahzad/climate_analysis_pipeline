@@ -1,63 +1,34 @@
-# Climate Analysis Pipeline — Project Skeleton
+# climate-analysis-pipeline
 
-**Course:** An Introduction to Python: from Fundamentals to Data and HPC
-**Student:** Khuram Shahzad
-**Status:** In Progress
+Final project for the Python course (An Introduction to Python: from Fundamentals to Data and HPC).
 
----
+## What it does
 
-## Project Overview
+Downloads real NASA GISS global temperature data and analyses it using:
+- Fourier analysis to find dominant climate cycles
+- ODE-based trend modelling (logistic growth)
+- Anomaly detection
+- MPI parallelisation for the FFT step
 
-A climate analysis pipeline that downloads and analyses real NASA GISS
-global surface temperature data (1880-present), applying scientific
-computing techniques covered in the course.
+## Files
 
----
+- `pipeline.py` - main script, run this
+- `loader.py` - downloads and parses NASA data
+- `analyzer.py` - all the analysis (FFT, ODE, anomalies)
+- `parallel.py` - MPI parallel version of FFT
+- `utils.py` - helper decorators and generators
 
-## Planned Structure
+## How to run
 
 ```
-climate-analysis-pipeline/
-│
-├── pipeline.py      # Main entry point (serial + MPI parallel modes)
-├── loader.py        # DataLoader class -- download and parse NASA GISS data
-├── analyzer.py      # Analyzer class  -- Fourier, ODE, anomaly detection
-├── parallel.py      # MPI parallelisation of Fourier step
-├── utils.py         # Decorators (@timer, @logged, @retry) and generators
-└── visualizer.py    # Matplotlib figures (to be added)
-```
-
----
-
-## Course Topics Covered
-
-| Topic                  | Where used                              |
-|------------------------|-----------------------------------------|
-| Classes & OOP          | DataLoader, Analyzer                    |
-| Decorators             | @timer, @logged, @retry in utils.py     |
-| Generators             | chunk_generator, flatten in utils.py    |
-| NumPy                  | Array operations throughout             |
-| SciPy (FFT)            | Fourier analysis in analyzer.py         |
-| SciPy (ODE / curve_fit)| Trend modelling in analyzer.py          |
-| Error handling         | try/except in loader.py, pipeline.py    |
-| MPI / HPC              | parallel.py with mpi4py                 |
-| Visualisation          | visualizer.py (Matplotlib)              |
-
----
-
-## How to Run (once complete)
-
-```bash
-# Serial
 python pipeline.py
+```
 
-# Parallel (4 MPI ranks)
+parallel version:
+```
 mpiexec -n 4 python pipeline.py --parallel
 ```
 
----
+## Status
 
-## Data Source
-
-NASA GISS Surface Temperature Analysis (GISTEMP v4)
-https://data.giss.nasa.gov/gistemp/
+Work in progress - still implementing the functions marked with TODO
