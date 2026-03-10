@@ -12,7 +12,7 @@ Downloads real NASA GISS global temperature data and analyses it using:
 
 ## Files
 
-- `pipeline.py` - main script, run this
+- `pipeline.py` - main script, 
 - `loader.py` - downloads and parses NASA data
 - `analyzer.py` - all the analysis (FFT, ODE, anomalies)
 - `parallel.py` - MPI parallel version of FFT
