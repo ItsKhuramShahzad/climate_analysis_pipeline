@@ -30,7 +30,11 @@ class DataLoader:
         # fetch CSV from NASA website
         pass
 
-    def _parse(self, filepath):
-        # read the file and extract year + annual mean columns
-        # returns two numpy arrays
-        pass
+   def _parse(self, filepath):
+    years = []
+    anomalies = []
+    with open(filepath, 'r') as f:
+        for line in f:
+            # --
+            pass
+    return np.array(years), np.array(anomalies)
